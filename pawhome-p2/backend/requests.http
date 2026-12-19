@@ -5,6 +5,7 @@
 
 @base = http://localhost:3000
 
+
 ### 1. Health check -> 200
 GET {{base}}/api/health
 
