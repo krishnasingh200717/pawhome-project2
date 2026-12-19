@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#3A2A20"/></marker>
+    <marker id="r" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#B3261E"/></marker>
+  </defs>
+  <rect width="1000" height="470" fill="#F2F0EA"/>
+  <text x="500" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#3A2A20">PawHome API: how a request travels (IPO model)</text>
+
+  <!-- Client -->
+  <rect x="30" y="120" width="190" height="200" rx="14" fill="#FFFFFF" stroke="#7A5640" stroke-width="2"/>
+  <text x="125" y="152" text-anchor="middle" font-size="17" font-weight="700" fill="#7A5640">INPUT</text>
+  <text x="125" y="180" text-anchor="middle" font-size="15" font-weight="700" fill="#3A2A20">Browser (frontend)</text>
+  <text x="125" y="208" text-anchor="middle" font-size="13" fill="#6B5646">HTML + CSS + JS</text>
+  <text x="125" y="232" text-anchor="middle" font-size="13" fill="#6B5646">fetch() sends JSON</text>
+  <text x="125" y="268" text-anchor="middle" font-size="13" fill="#6B5646">GET /api/pets</text>
+  <text x="125" y="288" text-anchor="middle" font-size="13" fill="#6B5646">POST /api/adoption-requests</text>
+
+  <!-- Server container -->
+  <rect x="290" y="80" width="470" height="290" rx="14" fill="#FBFAF7" stroke="#7A5640" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="525" y="108" text-anchor="middle" font-size="17" font-weight="700" fill="#7A5640">PROCESS: Express server (Node.js)</text>
+
+  <rect x="312" y="130" width="130" height="64" rx="10" fill="#A0D4E0"/>
+  <text x="377" y="157" text-anchor="middle" font-size="14" font-weight="700" fill="#3A2A20">1. CORS +</text>
+  <text x="377" y="176" text-anchor="middle" font-size="14" font-weight="700" fill="#3A2A20">JSON parser</text>
+
+  <rect x="456" y="130" width="130" height="64" rx="10" fill="#A0D4E0"/>
+  <text x="521" y="157" text-anchor="middle" font-size="14" font-weight="700" fill="#3A2A20">2. Router</text>
+  <text x="521" y="176" text-anchor="middle" font-size="12" fill="#3A2A20">/pets  /adoption-requests</text>
+
+  <rect x="600" y="130" width="140" height="64" rx="10" fill="#E8D5C9" stroke="#7A5640" stroke-width="2"/>
+  <text x="670" y="157" text-anchor="middle" font-size="14" font-weight="700" fill="#3A2A20">3. Gatekeeper</text>
+  <text x="670" y="176" text-anchor="middle" font-size="12" fill="#3A2A20">validate every input</text>
+
+  <rect x="456" y="262" width="130" height="64" rx="10" fill="#A0D4E0"/>
+  <text x="521" y="289" text-anchor="middle" font-size="14" font-weight="700" fill="#3A2A20">4. Logic</text>
+  <text x="521" y="308" text-anchor="middle" font-size="12" fill="#3A2A20">filter, create, delete</text>
+
+  <rect x="312" y="262" width="130" height="64" rx="10" fill="#FFFFFF" stroke="#7A5640" stroke-width="2"/>
+  <text x="377" y="289" text-anchor="middle" font-size="14" font-weight="700" fill="#3A2A20">5. Store</text>
+  <text x="377" y="308" text-anchor="middle" font-size="12" fill="#3A2A20">memory + JSON file</text>
+
+  <rect x="600" y="262" width="140" height="64" rx="10" fill="#F6D9D6" stroke="#B3261E" stroke-width="2"/>
+  <text x="670" y="289" text-anchor="middle" font-size="14" font-weight="700" fill="#B3261E">Error handler</text>
+  <text x="670" y="308" text-anchor="middle" font-size="12" fill="#3A2A20">one JSON error format</text>
+
+  <!-- arrows in server -->
+  <line x1="442" y1="162" x2="454" y2="162" stroke="#3A2A20" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="586" y1="162" x2="598" y2="162" stroke="#3A2A20" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M670,194 L670,222 L521,222 L521,260" fill="none" stroke="#3A2A20" stroke-width="2" marker-end="url(#a)"/>
+  <text x="596" y="215" text-anchor="middle" font-size="12" fill="#2F6B45" font-weight="700">valid</text>
+  <line x1="456" y1="294" x2="444" y2="294" stroke="#3A2A20" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M700,194 L700,260" fill="none" stroke="#B3261E" stroke-width="2" marker-end="url(#r)"/>
+  <text x="724" y="232" font-size="12" fill="#B3261E" font-weight="700">invalid</text>
+
+  <!-- client to server -->
+  <line x1="220" y1="190" x2="288" y2="190" stroke="#3A2A20" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="254" y="180" text-anchor="middle" font-size="12" fill="#3A2A20">request</text>
+  <line x1="290" y1="270" x2="222" y2="270" stroke="#3A2A20" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="256" y="292" text-anchor="middle" font-size="12" fill="#3A2A20">JSON</text>
+
+  <!-- output -->
+  <rect x="800" y="120" width="170" height="200" rx="14" fill="#FFFFFF" stroke="#7A5640" stroke-width="2"/>
+  <text x="885" y="152" text-anchor="middle" font-size="17" font-weight="700" fill="#7A5640">OUTPUT</text>
+  <text x="885" y="180" text-anchor="middle" font-size="15" font-weight="700" fill="#3A2A20">JSON + status code</text>
+  <text x="885" y="212" text-anchor="middle" font-size="14" font-weight="700" fill="#2F6B45">200 OK</text>
+  <text x="885" y="234" text-anchor="middle" font-size="14" font-weight="700" fill="#2F6B45">201 Created</text>
+  <text x="885" y="256" text-anchor="middle" font-size="14" font-weight="700" fill="#2F6B45">204 No Content</text>
+  <text x="885" y="282" text-anchor="middle" font-size="14" font-weight="700" fill="#B3261E">400  404  405  413</text>
+  <text x="885" y="304" text-anchor="middle" font-size="14" font-weight="700" fill="#B3261E">429  500</text>
+  <line x1="762" y1="220" x2="798" y2="220" stroke="#3A2A20" stroke-width="2.5" marker-end="url(#a)"/>
+
+  <text x="500" y="420" text-anchor="middle" font-size="15" fill="#6B5646">Resources are nouns, methods are verbs. Never trust the client: validate everything, answer with the right status code.</text>
+  <text x="500" y="446" text-anchor="middle" font-size="13" fill="#6B5646">Rate limiting (429) protects POST. The server sets the adoption fee itself, never the client.</text>
+</svg>

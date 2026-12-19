@@ -1,0 +1,3 @@
+node_modules/
+backend/data/requests.json
+.DS_Store

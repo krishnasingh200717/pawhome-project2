@@ -1,0 +1,94 @@
+### PawHome API test requests
+### Install the VS Code extension "REST Client" (humao.rest-client).
+### Start the server (npm start), then click "Send Request" above any request.
+### Take a screenshot of each response for your submission.
+
+@base = http://localhost:3000
+
+### 1. Health check -> 200
+GET {{base}}/api/health
+
+### 2. List all pets -> 200
+GET {{base}}/api/pets
+
+### 3. Filter pets -> 200
+GET {{base}}/api/pets?type=Dog&city=Pune&sort=name
+
+### 4. Search pets -> 200
+GET {{base}}/api/pets?q=labrador
+
+### 5. One pet -> 200
+GET {{base}}/api/pets/1
+
+### 6. Pet that does not exist -> 404
+GET {{base}}/api/pets/999
+
+### 7. Invalid id -> 400
+GET {{base}}/api/pets/abc
+
+### 8. Invalid filter value -> 400 (with fieldErrors)
+GET {{base}}/api/pets?type=Dragon&sort=random
+
+### 9. Create an adoption request -> 201 Created (+ Location header)
+POST {{base}}/api/adoption-requests
+Content-Type: application/json
+
+{
+  "petId": 1,
+  "name": "Krishna",
+  "phone": "9876543210",
+  "address": "Andheri West, Mumbai",
+  "home": "Flat",
+  "had": "Yes",
+  "reason": "I love dogs and I have time for one."
+}
+
+### 10. Bad data -> 400 (one message per field)
+POST {{base}}/api/adoption-requests
+Content-Type: application/json
+
+{
+  "petId": 1,
+  "name": "K",
+  "phone": "12345",
+  "address": "short",
+  "home": "Castle",
+  "had": "Maybe",
+  "reason": "no"
+}
+
+### 11. Pet does not exist (semantic validation) -> 400
+POST {{base}}/api/adoption-requests
+Content-Type: application/json
+
+{
+  "petId": 999,
+  "name": "Krishna",
+  "phone": "9876543210",
+  "address": "Andheri West, Mumbai",
+  "reason": "I love dogs and I have time for one."
+}
+
+### 12. Broken JSON -> 400 (missing closing brace and value)
+POST {{base}}/api/adoption-requests
+Content-Type: application/json
+
+{ "petId": 1, "name":
+
+### 13. List adoption requests -> 200
+GET {{base}}/api/adoption-requests
+
+### 14. One adoption request -> 200 (use an id from step 13)
+GET {{base}}/api/adoption-requests/1
+
+### 15. Delete an adoption request -> 204 No Content
+DELETE {{base}}/api/adoption-requests/1
+
+### 16. Delete it again -> 404
+DELETE {{base}}/api/adoption-requests/1
+
+### 17. Wrong method -> 405 Method Not Allowed
+DELETE {{base}}/api/pets
+
+### 18. Unknown route -> 404
+GET {{base}}/api/unicorns

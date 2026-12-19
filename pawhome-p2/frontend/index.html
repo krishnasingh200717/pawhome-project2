@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PawHome is a responsive pet adoption website. Browse dogs, cats, birds and rabbits, save favourites and send an adoption request.">
+  <meta name="theme-color" content="#F2F0EA">
+  <title>PawHome | Adopt a pet</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐾</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#app" data-skip>Skip to main content</a>
+
+  <header class="site-header">
+    <a class="logo" href="#/" aria-label="PawHome, go to home page"><span aria-hidden="true">🐾</span> PawHome</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#/" data-nav="home"><span class="nav__icon" aria-hidden="true">🏠</span><span>Home</span></a>
+      <a href="#/browse" data-nav="browse"><span class="nav__icon" aria-hidden="true">🐾</span><span>Browse pets</span></a>
+      <a href="#/favourites" data-nav="favourites"><span class="nav__icon" aria-hidden="true">♥</span><span>Favourites</span> <span id="favCount" class="badge">0</span></a>
+    </nav>
+  </header>
+
+  <main id="app" tabindex="-1">
+    <noscript><p class="wrap">PawHome needs JavaScript turned on to show the pets.</p></noscript>
+  </main>
+
+  <footer class="site-footer">
+    <p>PawHome, Full Stack Development Project 2 (Backend API Development).</p>
+    <p id="apiStatus" class="api-status" role="status">Connecting to the API...</p>
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
